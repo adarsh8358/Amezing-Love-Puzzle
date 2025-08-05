@@ -1,0 +1,103 @@
+:root {
+  --color: lightgray;
+  --border-radius: 10px;
+  --image: url('https://images.unsplash.com/photo-1610624764045-5255643109c6?q=80&w=1470&auto=format&fit=crop');
+}
+
+body {
+  background: #efefef;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+#puz, #puzz {
+  position: absolute;
+  border-radius: var(--border-radius) 0 var(--border-radius) 0;
+  user-select: none;
+}
+
+#puz {
+  width: 300px;
+  height: 300px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 3px dashed lightgray;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#puz i {
+  width: 100px;
+  height: 100px;
+  outline: 1px dashed lightgray;
+}
+
+#puzz {
+  top: 10px;
+  left: 10px;
+  width: 300px;
+  height: 300px;
+  position: absolute;
+}
+
+#puzz i {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: var(--color);
+  background-image: var(--image);
+  background-size: 300px 300px;
+  cursor: move;
+  box-shadow: 0 0 10px rgba(0, 0, 0, .25);
+}
+
+.first { background-position: left top !important; }
+.secon { background-position: center top !important; }
+.third { background-position: right top !important; }
+.fourt { background-position: left center !important; }
+.fifth { background-position: center center !important; }
+.sixth { background-position: right center !important; }
+.seven { background-position: left bottom !important; }
+.eight { background-position: center bottom !important; }
+.ninth { background-position: right bottom !important; }
+
+.clicked {
+  box-shadow: 0 0 0 4px gray !important;
+}
+
+.dropped {
+  background: var(--color);
+  background-image: var(--image);
+  background-size: 300px 300px;
+}
+
+.done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.allDone {
+  animation: allDone 1s linear forwards;
+  border: 3px solid lightgray !important;
+}
+
+.allDone i {
+  outline: 0 !important;
+}
+
+@keyframes allDone {
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+}
+
+#clicks {
+  font-size: 14px;
+  font-family: monospace;
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+}
